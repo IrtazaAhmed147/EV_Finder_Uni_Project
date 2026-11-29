@@ -1,6 +1,6 @@
 // js/register.js
 // Backend ka base URL aur route yahan change karein
-const API_BASE_URL = "http://localhost:3200/api";
+const API_BASE_URL = "https://ev-finder-uni-project-bknd.vercel.app/api";
 
 const form = document.querySelector(".auth-form form");
 const submitBtn = form.querySelector('button[type="submit"]');
