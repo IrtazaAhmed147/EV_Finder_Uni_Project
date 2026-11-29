@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Service - EV Service Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <input type="checkbox" id="menu" class="nav-toggle">
+  <div class="dash">
+    <aside class="sidebar">
+      <a href="provider-dashboard.html" class="logo"><span>⚡</span> EVFinder</a>
+      <a href="provider-dashboard.html" class="menu">📊 Dashboard</a>
+      <a href="add-service.html" class="menu active">➕ Add Service</a>
+      <a href="login.html" class="menu logout">↩ Logout</a>
+    </aside>
+
+    <main class="dash-main">
+      <header class="topbar">
+        <label for="menu" class="burger" aria-label="Menu">☰</label>
+        <h2>Add Service</h2>
+      </header>
+
+      <form class="form-layout">
+        <div class="card">
+          <div class="field"><label class="label" for="title">Title</label><input class="input" id="title" type="text" required></div>
+          <div class="field">
+            <label class="label" for="type">Type</label>
+            <select class="input" id="type">
+              <option>Charging</option><option>Repair</option><option>Battery Swap</option><option>Towing</option><option>Puncture / Tyre</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div class="field"><label class="label" for="price">Price</label><input class="input" id="price" type="number" min="0" required></div>
+            <div class="field"><label class="label" for="unit">Unit</label><input class="input" id="unit" type="text" placeholder="per kWh"></div>
+          </div>
+          <div class="field"><label class="label" for="phone">Phone</label><input class="input" id="phone" type="tel" required></div>
+          <div class="field"><label class="label" for="address">Address</label><input class="input" id="address" type="text" required></div>
+          <div class="field"><label class="label" for="desc">Description</label><textarea class="input" id="desc"></textarea></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px">Pick location</h3>
+          <div class="map-box">🗺️ Map par click karke pin lagayein</div>
+          <button type="button" class="btn btn-outline btn-block" style="margin-bottom:16px">📍 Use my current location</button>
+          <div class="row2">
+            <div class="field"><label class="label" for="lat">Lat</label><input class="input" id="lat" type="text" value="24.86" readonly></div>
+            <div class="field"><label class="label" for="lng">Lng</label><input class="input" id="lng" type="text" value="67.01" readonly></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Service</button>
+            <a href="provider-dashboard.html" class="btn btn-outline">Cancel</a>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
