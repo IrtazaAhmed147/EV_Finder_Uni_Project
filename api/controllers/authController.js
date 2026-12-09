@@ -8,17 +8,22 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // REGISTER
+
 export const register = async (req, res) => {
     try {
-        const {email, password, fullname, role,  phone } = req.body;
+        const { email, password, fullname, role, phone, location } = req.body;
 
-        if(role && !["customer", "provider"].includes(role)) {
+        if (role && !["customer", "provider"].includes(role)) {
             return errorHandler(res, 400, "Invalid role");
         }
 
         // 1. Basic validation
         if (!email || !password || !fullname) {
             return errorHandler(res, 400, "Missing fields");
+        }
+
+        if (!location || !location.coordinates || location.coordinates.length !== 2) {
+            return errorHandler(res, 400, "Location is required");
         }
 
         // 2. Password validation
@@ -42,8 +47,9 @@ export const register = async (req, res) => {
             email,
             password: hash,
             role,
-            phone
-        })
+            phone,
+            location
+        });
 
         const savedUser = await newUser.save();
 
@@ -51,10 +57,10 @@ export const register = async (req, res) => {
         const token = jwt.sign(
             { id: savedUser._id, email: savedUser.email, role: savedUser.role },
             process.env.JWT,
-            { expiresIn: '7d' }
+            { expiresIn: "7d" }
         );
 
-        // 7. Remove password from response
+        // 7. Remove password
         const { password: _, ...userDetails } = savedUser.toObject();
 
         return successHandler(res, 201, "Registered successfully", {
@@ -66,6 +72,7 @@ export const register = async (req, res) => {
         return errorHandler(res, 500, error.message);
     }
 };
+
 
 
 // LOGIN
