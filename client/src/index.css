@@ -1,0 +1,39 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+:root {
+  /* Brand colors */
+  --color-primary: #0F766E;
+  --color-primary-hover: #115E59;
+  --color-accent: #F59E0B;
+
+  /* Backgrounds */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+
+  /* Text */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+
+  /* Borders */
+  --color-border: #E2E8F0;
+
+  /* Status colors */
+  --color-success: #16A34A;
+  --color-error: #DC2626;
+  --color-info: #2563EB;
+
+  /* Font */
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Apply the app-wide font and base colors */
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
