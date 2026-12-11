@@ -1,0 +1,139 @@
+.auth {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-panel {
+    display: none;
+    background: var(--gradient);
+    color: #fff;
+    padding: 64px 48px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.auth-panel .big {
+    font-size: 48px;
+}
+
+.auth-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #CCFBF1;
+}
+
+.auth-form {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.auth-form .card,
+.auth-form .card:hover {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    transform: none;
+    box-shadow: var(--shadow);
+}
+
+.auth-form h2 {
+    margin-bottom: 4px;
+}
+
+.auth-form form {
+    margin-top: 24px;
+}
+
+.auth-form .banner {
+    margin-top: 16px;
+}
+
+.switch-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+    .auth {
+        flex-direction: row;
+    }
+
+    .auth-panel {
+        display: flex;
+        flex: 1;
+    }
+
+    .auth-form {
+        flex: 1;
+    }
+}
+
+.roles {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.role {
+    flex: 1;
+    position: relative;
+    display: block;
+    padding: 16px 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role input {
+    position: absolute;
+    opacity: 0;
+}
+
+.role .emoji {
+    display: block;
+    font-size: 28px;
+}
+
+.role:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.role:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.role:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.demo-box {
+    background: #E0F2FE;
+    color: #075985;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+.demo-box strong {
+    display: block;
+    margin-bottom: 4px;
+}
