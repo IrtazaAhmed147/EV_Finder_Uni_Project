@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,15 +10,15 @@
   <link rel="stylesheet" href="./css/global.css">
   <link rel="stylesheet" href="./css/auth.css">
 </head>
+
 <body>
   <div class="auth">
     <aside class="auth-panel">
-      <div class="big">⚡</div>
       <h1>Join EVFinder</h1>
       <ul>
-        <li>📍 10 km ke andar nazdeeki services</li>
-        <li>⚡ Quick booking</li>
-        <li>🔧 Providers ke liye apni service list karein</li>
+        <li>Nearby services within 10 km</li>
+        <li>Quick booking</li>
+        <li>List your services as a provider</li>
       </ul>
     </aside>
     <main class="auth-form">
@@ -26,13 +27,19 @@
         <form>
           <span class="label">I am a:</span>
           <div class="roles">
-            <label class="role"><input type="radio" name="role" value="customer" checked><span class="emoji">🚗</span>Customer</label>
-            <label class="role"><input type="radio" name="role" value="provider"><span class="emoji">🛠️</span>Provider</label>
+            <label class="role"><input type="radio" name="role" value="customer" checked><span
+                class="emoji">🚗</span>Customer</label>
+            <label class="role"><input type="radio" name="role" value="provider"><span
+                class="emoji">🛠️</span>Provider</label>
           </div>
-          <div class="field"><label class="label" for="name">Name</label><input class="input" id="name" type="text" required></div>
-          <div class="field"><label class="label" for="email">Email</label><input class="input" id="email" type="email" required></div>
-          <div class="field"><label class="label" for="phone">Phone</label><input class="input" id="phone" type="tel" required></div>
-          <div class="field"><label class="label" for="password">Password</label><input class="input" id="password" type="password" required></div>
+          <div class="field"><label class="label" for="name">Name</label><input class="input" id="name" type="text"
+              required></div>
+          <div class="field"><label class="label" for="email">Email</label><input class="input" id="email" type="email"
+              required></div>
+          <div class="field"><label class="label" for="phone">Phone</label><input class="input" id="phone" type="tel"
+              required></div>
+          <div class="field"><label class="label" for="password">Password</label><input class="input" id="password"
+              type="password" required></div>
           <button type="submit" class="btn btn-primary btn-block">Create account</button>
         </form>
         <p class="switch-link">Already have an account? <a href="login.html">Login</a></p>
@@ -40,6 +47,7 @@
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
-<script src="./javascript/register.js"></script>
+  <script src="./javascript/register.js"></script>
 </body>
+
 </html>

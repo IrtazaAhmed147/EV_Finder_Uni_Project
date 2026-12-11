@@ -1,13 +1,14 @@
-// js/register.js
-// Backend ka base URL aur route yahan change karein
+
 const API_BASE_URL = "https://ev-finder-uni-project-bknd.vercel.app/api";
+// const API_BASE_URL = "http://localhost:3200/api";
 
 const form = document.querySelector(".auth-form form");
 const submitBtn = form.querySelector('button[type="submit"]');
 
-// Error/success message dikhane ke liye helper
+// Show message
 function showMessage(text, type = "error") {
   let box = document.getElementById("form-message");
+
   if (!box) {
     box = document.createElement("p");
     box.id = "form-message";
@@ -15,14 +16,41 @@ function showMessage(text, type = "error") {
     box.style.fontSize = "14px";
     form.insertBefore(box, submitBtn);
   }
+
   box.textContent = text;
   box.style.color = type === "error" ? "#dc2626" : "#16a34a";
+}
+
+// Get user's current location
+function getLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation is not supported by this browser."));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        resolve({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (error) => {
+        reject(error);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0,
+      }
+    );
+  });
 }
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  // User se data lo (field names backend ke hisaab se: fullname, email, password, role, phone)
   const payload = {
     role: form.querySelector('input[name="role"]:checked').value,
     fullname: document.getElementById("name").value.trim(),
@@ -31,25 +59,40 @@ form.addEventListener("submit", async (e) => {
     password: document.getElementById("password").value,
   };
 
-  // Frontend validation (backend jaisi hi: password min 8)
-  if (!payload.fullname || !payload.email || !payload.password) {
+  // Basic validation
+  if (!payload.fullname || !payload.email || !payload.password || !payload.phone) {
     return showMessage("Please fill all required fields.");
   }
+
   if (payload.password.length < 8) {
     return showMessage("Password must be at least 8 characters long.");
   }
 
-  // Request chalte waqt button disable
   submitBtn.disabled = true;
   const originalText = submitBtn.textContent;
-  submitBtn.textContent = "Creating account...";
 
   try {
-    const res = await axios.post(`${API_BASE_URL}/auth/signup`, payload);
+    submitBtn.textContent = "Getting location...";
 
-    // successHandler ka data: { ...userDetails, token }
-    // (agar aapka successHandler data ko "data" key mein wrap karta hai to wo bhi handle hai)
+    // Get user's location
+    const location = await getLocation();
+
+    // GeoJSON format
+    payload.location = {
+      type: "Point",
+      coordinates: [location.lng, location.lat],
+    };
+
+    submitBtn.textContent = "Creating account...";
+
+    // Send data to backend
+    const res = await axios.post(
+      `${API_BASE_URL}/auth/signup`,
+      payload
+    );
+
     const body = res.data?.data ?? res.data;
+
     const { token, ...user } = body;
 
     if (token) {
@@ -62,13 +105,22 @@ form.addEventListener("submit", async (e) => {
     setTimeout(() => {
       window.location.href = "login.html";
     }, 1200);
+
   } catch (err) {
-    const msg =
-      err.response?.data?.message ||
-      (err.request
-        ? "Server se connect nahi ho paya. Baad mein try karein."
-        : "Something went wrong.");
-    showMessage(msg);
+    if (err.code === 1) {
+      showMessage("Location permission denied. Please allow location access.");
+    } else if (err.code === 2) {
+      showMessage("Your location is unavailable. Please try again.");
+    } else if (err.code === 3) {
+      showMessage("Location request timed out. Please try again.");
+    } else {
+      const msg =
+        err.response?.data?.message ||
+        "Server se connect nahi ho paya. Baad mein try karein.";
+
+      showMessage(msg);
+    }
+
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = originalText;

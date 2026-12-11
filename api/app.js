@@ -39,6 +39,8 @@ app.use(cors({
 
 
 // ROUTES
+
+app.use('/api/auth', authRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/services', serviceRouter);
 // app.get("/", (req, res) => {

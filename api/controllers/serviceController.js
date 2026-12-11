@@ -27,7 +27,7 @@ export const getNearbyServices = async (req, res) => {
         ) {
             return errorHandler(res, 400, 'Invalid coordinates', null);
         }
-
+        
         if (!Number.isFinite(radiusKm) || radiusKm <= 0) {
             return errorHandler(res, 400, 'Invalid radius', null);
         }
@@ -62,7 +62,8 @@ export const getNearbyServices = async (req, res) => {
                 }
             }
         });
-
+        console.log("services ==>>>",services);
+        
         return successHandler(
             res,
             200,

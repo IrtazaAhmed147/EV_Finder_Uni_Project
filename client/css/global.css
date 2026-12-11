@@ -522,37 +522,11 @@ textarea.input {
 .footer {
   background: var(--navy);
   color: #CBD5E1;
-  padding: 48px 0 32px;
+  padding: 16px  16px;
   margin-top: 64px;
 }
 
-.footer .cols {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
 
-.footer h3 {
-  color: #fff;
-  margin-bottom: 12px;
-}
-
-.footer a {
-  display: block;
-  color: #94A3B8;
-  text-decoration: none;
-  padding: 4px 0;
-  font-size: 14px;
-}
-
-.footer a:hover {
-  color: #fff;
-}
-
-.footer p {
-  color: #94A3B8;
-  font-size: 14px;
-}
 
 @media (min-width: 640px) {
   .footer .cols {
